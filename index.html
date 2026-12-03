@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alexa Slaughter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a portfolio employers skim in thirty seconds
+   IDEA a surveyed map plate, since her work is geospatial and her path runs Lubbock, Tokyo, Boston
+   PICTURE a full-width contour plate with three pinned stations and leader-line callouts
+   COLOUR white ground, ink, prussian for the map, carmine for the route and what matters
+   TYPE Literata display + Inter text
+   LAYOUT name and role across the top, plate beneath at full width; sections in two columns, stacked on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e9ecf2);--mute:light-dark(#4a5160,#a3abba);--rule:light-dark(#dfe3ea,#272d38);--pru:light-dark(#0b4f8a,#6aa7e0);--car:light-dark(#c1121f,#ff5866);--tint:light-dark(#f2f6fb,#141a23);--band:light-dark(#0b4f8a,#0a2540)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--pru)}
+h1,h2,h3{font-family:Literata,Georgia,serif;font-weight:600;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:12px max(5vw,16px)}
+nav .me{font-family:Literata,serif;font-weight:700;font-size:18px;margin-right:auto;text-decoration:none;color:var(--ink)}
+nav a.l{color:var(--mute);text-decoration:none;font-size:15px;padding:8px 0}
+nav a.l:hover,nav a.l:focus-visible{color:var(--car)}
+.hero{padding-bottom:20px}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+h1{font-size:clamp(40px,6.4vw,76px);font-weight:700}
+.role{font-family:Literata,serif;font-size:clamp(20px,2.2vw,26px);color:var(--pru);margin:14px 0 0;line-height:1.3}
+.facts{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.facts li{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.facts b{font-weight:600}
+.facts span{color:var(--mute);text-align:right}
+.plate{margin-top:28px;border:1px solid var(--rule);background:var(--tint)}
+.fig{position:relative;height:clamp(300px,38vw,440px)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font:500 14px Inter,sans-serif;paint-order:stroke;stroke:var(--tint);stroke-width:5px;stroke-linejoin:round}
+.fig .yr{font:700 15px Literata,serif}
+.cap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;padding:10px 14px;border-top:1px solid var(--rule);font-size:13px;color:var(--mute)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border:2px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+.btn.p{background:var(--car);border-color:var(--car);color:#fff}
+.btn:hover,.btn:focus-visible{outline:3px solid color-mix(in srgb,var(--car) 35%,transparent);outline-offset:2px}
+section h2{font-size:clamp(30px,3.6vw,44px);margin-bottom:28px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 48px}
+.job{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:4px 20px;padding:20px 0;border-top:1px solid var(--rule)}
+.job:last-child{border-bottom:1px solid var(--rule)}
+.when{font-family:Literata,serif;font-weight:600;color:var(--car);white-space:nowrap;font-size:15px;padding-top:3px}
+.job h3{font-size:22px}
+.org{color:var(--mute);margin:4px 0 8px;font-size:15px}
+.job ul{margin:0;padding-left:1.1em}
+.job li{margin:3px 0}
+.proj{border:1px solid var(--rule);background:var(--tint);padding:24px;display:flex;flex-direction:column;gap:10px}
+.proj h3{font-size:24px}
+.proj p{margin:0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
+.tag{font-size:13px;padding:4px 10px;border:1px solid var(--rule);background:var(--bg);white-space:nowrap}
+.mini{height:90px;position:relative}
+.mini svg{position:absolute;inset:0;width:100%;height:100%}
+.skills{background:var(--band);color:#fff}
+.skills h2{color:#fff}
+.sk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:28px 40px}
+.sk h3{font-size:19px;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.35);margin-bottom:12px}
+.sk ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.sk li{font-size:15px;padding:5px 12px;background:rgba(255,255,255,.12);white-space:nowrap}
+.edu .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 24px;padding:18px 0;border-top:2px solid var(--ink)}
+.edu .row+.row{border-top:1px solid var(--rule)}
+.edu h3{font-size:22px}
+.edu .d{font-family:Literata,serif;font-weight:600;color:var(--car);white-space:nowrap}
+.edu p{margin:4px 0 0;color:var(--mute)}
+.edu .cw{color:var(--ink);font-size:15px}
+.lang{list-style:none;margin:0;padding:0}
+.lang li{display:grid;grid-template-columns:7em minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--rule)}
+.lang li:last-child{border-bottom:1px solid var(--rule)}
+.lang b{font-family:Literata,serif;font-size:19px;font-weight:600}
+.meter{height:10px;background:var(--rule)}
+.meter i{display:block;height:100%;background:var(--pru)}
+.lang span{color:var(--mute);font-size:14px;white-space:nowrap}
+footer{border-top:6px solid var(--car)}
+footer .grid2{align-items:end}
+footer h2{font-size:clamp(30px,4vw,48px);margin-bottom:12px}
+footer p{margin:0;color:var(--mute);max-width:60ch}
+.contact{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.contact li{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--rule)}
+.contact span{color:var(--mute)}
+.contact a,.facts a{overflow-wrap:anywhere;text-align:right}
+.small{font-size:13px;color:var(--mute);margin-top:28px}
+@media(max-width:860px){.hero .top,.grid2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.job{grid-template-columns:minmax(0,1fr)}.lang li{grid-template-columns:5.5em minmax(0,1fr)}.lang span{grid-column:1/-1}nav a.l{font-size:14px}}
+@media(prefers-reduced-motion:no-preference){.route{stroke-dasharray:6 7;animation:march 1.6s linear infinite}@keyframes march{to{stroke-dashoffset:-26}}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="me" href="#top">Alexa Slaughter</a>
+  <a class="l" href="#experience">Experience</a>
+  <a class="l" href="#projects">Projects</a>
+  <a class="l" href="#skills">Skills</a>
+  <a class="l" href="#education">Education</a>
+  <a class="l" href="#contact">Contact</a>
+</div></nav>
+
+<header class="band hero" id="top"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>Alexa Slaughter</h1>
+      <p class="role">Data scientist turning messy, real-world data into maps, models and dashboards people can use.</p>
+      <div class="cta">
+        <a class="btn p" href="#contact">Get in touch</a>
+        <a class="btn" href="#projects">See projects</a>
+      </div>
+    </div>
+    <ul class="facts">
+      <li><b>Studying</b><span>M.S. Data Science, Boston University</span></li>
+      <li><b>Graduating</b><span>May 2027</span></li>
+      <li><b>Looking for</b><span>Data science and analyst roles</span></li>
+      <li><b>Email</b><span><a href="mailto:Alexaslaughter1721@gmail.com">Alexaslaughter1721@gmail.com</a></span></li>
+      <li><b>Locations</b><span>Houston · Dallas · Boston</span></li>
+      <li><b>Languages</b><span>English, Spanish, Japanese</span></li>
+    </ul>
+  </div>
+  <figure class="plate" style="margin-inline:0">
+    <div class="fig"><svg id="map" role="img" aria-label="Contour map marking Lubbock, Sagamihara and Boston, the places of Alexa's study and research"></svg></div>
+    <figcaption class="cap"><span>Plate 1. Field route: computer science in Lubbock, research in Japan, data science in Boston.</span><span>Drawn to illustrate, not to scale</span></figcaption>
+  </figure>
+</div></header>
+
+<section class="band" id="experience"><div class="wrap">
+  <h2>Experience</h2>
+  <div id="jobs"></div>
+</div></section>
+
+<section class="band" id="projects" style="padding-top:0"><div class="wrap">
+  <h2>Projects</h2>
+  <div class="grid2" id="projs"></div>
+</div></section>
+
+<section class="band skills" id="skills"><div class="wrap">
+  <h2>Skills</h2>
+  <div class="sk" id="sk"></div>
+</div></section>
+
+<section class="band" id="education"><div class="wrap grid2">
+  <div class="edu">
+    <h2>Education</h2>
+    <div class="row"><div><h3>M.S. Data Science</h3><p>Boston University</p><p class="cw">Coursework: Operations and Supply Chain Analytics, Tools for Data Science, Data Engineering at Scale</p></div><div class="d">May 2027</div></div>
+    <div class="row"><div><h3>B.S. Computer Science</h3><p>Texas Tech University · Minors in Mathematics and Japanese · GPA 3.4</p><p class="cw">Coursework: Applied Data Science, Operating Systems, Computer Networks, Database Systems, Linear Algebra</p></div><div class="d">May 2026</div></div>
+  </div>
+  <div>
+    <h2>Languages</h2>
+    <ul class="lang" id="lang"></ul>
+  </div>
+</div></section>
+
+<footer class="band" id="contact"><div class="wrap">
+  <div class="grid2">
+    <div>
+      <h2>Let's talk data.</h2>
+      <p>I'm graduating in May 2027 and looking for entry-level data science and analyst roles in Houston, Dallas or Boston. I'd be glad to walk you through any of the projects above.</p>
+    </div>
+    <ul class="contact" id="contactList"></ul>
+  </div>
+  <p class="small">© 2026 Alexa Slaughter</p>
+</div></footer>
+
+<script>
+{
+const CONTACT=[
+  ["Email","Alexaslaughter1721@gmail.com","mailto:Alexaslaughter1721@gmail.com"],
+  ["Based in","Boston, MA",""],
+  ["Open to","Houston · Dallas · Boston",""]
+];
+const JOBS=[
+  {when:"Aug 2026 – now",t:"Graduate Resident Assistant",o:"Boston University · Boston, MA",b:["Supervise 11 resident assistants, providing guidance and coordinating residential operations","Prepare weekly summaries for my supervisor tracking team activities, concerns, incidents and operations","Lead weekly staff meetings to communicate priorities, review policies and coordinate initiatives","Serve as on-call senior staff, responding to residential concerns and emergencies","Maintain accurate incident and operational records while handling sensitive information"]},
+  {when:"Jul – Aug 2026",t:"Student Research Assistant",o:"Texas Tech University Health Sciences Center · Lubbock, TX",b:["Collected, cleaned and organized data for health-focused research","Managed research databases and project records with attention to data integrity","Assisted with survey development, data collection and preliminary analysis","Prepared and edited research reports and documentation for interdisciplinary teams","Worked with researchers and stakeholders across several projects to meet deadlines"]},
+  {when:"2024 – 2026",t:"Peer Mentor",o:"Texas Tech University · Lubbock, TX",b:["Helped first-year students adjust to college life and academic expectations","Explained difficult course topics in clear, approachable terms"]},
+  {when:"Jun – Aug 2024",t:"Reliability-Based Network Design Researcher",o:"Aoyama Gakuin University · Sagamihara, Japan",b:["Evaluated network reliability and optimization strategies through algorithmic research","Improved testing efficiency by writing Python and Java programs for performance analysis","Processed and analyzed large research datasets to support optimization models","Assessed algorithm performance with international research teams","Documented technical findings and contributed to software and model improvements"]}
+];
+const PROJS=[
+  {t:"Neighborhood change in Allston Brighton",o:"BU Spark! · Allston Brighton Community Development Corporation · Aug 2026 – now",p:"Integrated and cleaned Census, voter, housing and development datasets into one analytics dataset, then used geographic joins and EDA to find housing and demographic trends. Built interactive ArcGIS maps and dashboards of housing, demographics and neighborhood change, backed by reproducible, version-controlled pipelines for cleaning and validation, and reported the findings to stakeholders.",tags:["Python","ArcGIS Dashboards","Geographic joins","Data integration","EDA","Git"],kind:"map"},
+  {t:"From Field to Fantasy: NFL performance prediction",o:"Course project · Aug – Dec 2025",p:"Predicted NFL players' PPR fantasy points with Linear Regression and Random Forest models. Engineered features from passing, rushing, receiving and player profile data, explored trends and key performance indicators, and evaluated both models on MSE, R² and MAPE, where Random Forest was more accurate.",tags:["Python","Pandas","Feature engineering","Linear Regression","Random Forest","MSE · R² · MAPE"],kind:"fit"}
+];
+const SKILLS=[
+  ["Programming",["Python","SQL","Java","C++","HTML","CSS","JavaScript"]],
+  ["Data and analysis",["Pandas","NumPy","Data cleaning","Exploratory data analysis","Data integration"]],
+  ["Visualization",["Matplotlib","Seaborn","Power BI","ArcGIS Dashboards"]],
+  ["Tools",["Jupyter Notebooks","Git","Excel"]]
+];
+const LANG=[["English","Native",100],["Spanish","Professional",78],["Japanese","Professional",72]];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+document.getElementById("jobs").innerHTML=JOBS.map(j=>`<div class="job"><div class="when">${esc(j.when)}</div><div><h3>${esc(j.t)}</h3><div class="org">${esc(j.o)}</div><ul>${j.b.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></div>`).join("");
+document.getElementById("projs").innerHTML=PROJS.map((p,i)=>`<article class="proj"><div class="mini"><svg id="mini${i}" aria-hidden="true"></svg></div><h3>${esc(p.t)}</h3><div class="org" style="margin:0">${esc(p.o)}</div><p>${esc(p.p)}</p><div class="tags">${p.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div></article>`).join("");
+document.getElementById("sk").innerHTML=SKILLS.map(([h,l])=>`<div><h3>${esc(h)}</h3><ul>${l.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`).join("");
+document.getElementById("lang").innerHTML=LANG.map(([n,l,v])=>`<li><b>${esc(n)}</b><div class="meter"><i style="width:${v}%"></i></div><span>${esc(l)}</span></li>`).join("");
+document.getElementById("contactList").innerHTML=CONTACT.map(([k,v,h])=>`<li><b>${esc(k)}</b>${h?`<a href="${esc(h)}">${esc(v)}</a>`:`<span>${esc(v)}</span>`}</li>`).join("");
+
+const rnd=seed=>{let s=seed;return()=>(s=s*16807%2147483647)/2147483647};
+const ring=(cx,cy,r,ph,amp,k)=>{let d="";for(let a=0;a<=64;a++){const t=a/64*Math.PI*2;const rr=r*(1+amp*Math.sin(3*t+ph)+amp*.6*Math.sin(5*t+ph*1.7)+amp*.3*Math.cos(2*t+ph*.4));d+=(a?"L":"M")+(cx+Math.cos(t)*rr*k).toFixed(1)+","+(cy+Math.sin(t)*rr).toFixed(1)}return d+"Z"};
+
+const map=document.getElementById("map");
+const drawMap=()=>{
+  const W=map.clientWidth,H=map.clientHeight;if(!W||!H)return;
+  const narrow=W<560;
+  const R=rnd(7);let g="";
+  const peaks=[[.22,.62,.55],[.52,.3,.5],[.82,.55,.6],[.38,.95,.4],[.68,.05,.35],[.02,.1,.4],[.98,.98,.35]];
+  peaks.forEach(([x,y,s],pi)=>{const n=11;for(let i=1;i<=n;i++){const r=i/n*s*Math.min(W,H)*.95;g+=`<path d="${ring(x*W,y*H,r,R()*6,.07+R()*.05,1.25)}" fill="none" stroke="var(--pru)" stroke-opacity="${i%5===0?.5:.2}" stroke-width="${i%5===0?1.4:.8}"/>`}});
+  let grid="";for(let i=1;i<8;i++){grid+=`<line x1="${i*W/8}" y1="0" x2="${i*W/8}" y2="${H}" stroke="var(--pru)" stroke-opacity=".08"/>`}for(let i=1;i<5;i++){grid+=`<line x1="0" y1="${i*H/5}" x2="${W}" y2="${i*H/5}" stroke="var(--pru)" stroke-opacity=".08"/>`}
+  const S=[
+    {x:.2,y:.64,yr:"2026",n:narrow?"Lubbock":"Lubbock, TX",d:narrow?"B.S. CS":"B.S. Computer Science, Texas Tech",side:1},
+    {x:.5,y:.3,yr:"2024",n:narrow?"Sagamihara":"Sagamihara, Japan",d:narrow?"Research":"Network reliability research",side:1},
+    {x:.8,y:.56,yr:"2027",n:narrow?"Boston":"Boston, MA",d:narrow?"M.S. Data Sci.":"M.S. Data Science, BU",side:-1}
+  ].map(s=>({...s,px:s.x*W,py:s.y*H}));
+  const [a,b,c]=S;
+  const route=`M${a.px},${a.py} Q${(a.px+b.px)/2-W*.06},${b.py-H*.05} ${b.px},${b.py} Q${(b.px+c.px)/2+W*.04},${b.py-H*.12} ${c.px},${c.py}`;
+  let pins="";
+  S.forEach(s=>{
+    const lx=s.px+s.side*(narrow?14:22),ly=s.py+(s===b?-46:52),anc=s.side>0?"start":"end";
+    pins+=`<ellipse cx="${s.px}" cy="${s.py+3}" rx="11" ry="4" fill="var(--ink)" opacity=".18"/>
+    <circle cx="${s.px}" cy="${s.py}" r="9" fill="var(--car)"/><circle cx="${s.px}" cy="${s.py}" r="3.5" fill="var(--tint)"/>
+    <polyline points="${s.px},${s.py+(ly>s.py?11:-11)} ${s.px},${ly-(ly>s.py?18:-6)} ${lx-s.side*4},${ly-(ly>s.py?18:-6)}" fill="none" stroke="var(--ink)" stroke-width="1"/>
+    <text x="${lx}" y="${ly-(ly>s.py?14:-10)}" text-anchor="${anc}" class="yr" fill="var(--car)">${esc(s.yr)}</text>
+    <text x="${lx}" y="${ly+(ly>s.py?4:28)}" text-anchor="${anc}" fill="var(--ink)" font-weight="600">${esc(s.n)}</text>
+    <text x="${lx}" y="${ly+(ly>s.py?22:46)}" text-anchor="${anc}" fill="var(--mute)">${esc(s.d)}</text>`;
+  });
+  map.innerHTML=grid+g+`<path d="${route}" fill="none" stroke="var(--car)" stroke-width="4" stroke-opacity=".18" stroke-linecap="round"/><path class="route" d="${route}" fill="none" stroke="var(--car)" stroke-width="2.2" stroke-linecap="round"/>`+pins+
+    `<g transform="translate(${W-34},34)"><circle r="18" fill="none" stroke="var(--ink)" stroke-opacity=".5"/><path d="M0,-14 L5,0 L0,-3 L-5,0Z" fill="var(--car)"/><text y="-22" text-anchor="middle" font-size="13" fill="var(--ink)">N</text></g>`;
+};
+const roMap=new ResizeObserver(drawMap);roMap.observe(map);
+
+const drawMini=()=>{
+  const m0=document.getElementById("mini0"),m1=document.getElementById("mini1");
+  if(m0&&m0.clientWidth){const W=m0.clientWidth,H=m0.clientHeight,R=rnd(11);let s="";const cols=Math.max(8,Math.floor(W/22));for(let r=0;r<4;r++)for(let q=0;q<cols;q++){const v=R();s+=`<rect x="${q*W/cols+1}" y="${r*H/4+1}" width="${W/cols-3}" height="${H/4-3}" fill="var(--pru)" fill-opacity="${(.12+v*.8).toFixed(2)}"/>`}m0.innerHTML=s}
+  if(m1&&m1.clientWidth){const W=m1.clientWidth,H=m1.clientHeight,R=rnd(5);let s="";for(let i=0;i<40;i++){const x=R(),y=x*.75+(R()-.5)*.35;s+=`<circle cx="${(8+x*(W-16)).toFixed(1)}" cy="${(H-8-Math.min(1,Math.max(0,y))*(H-16)).toFixed(1)}" r="3.5" fill="var(--pru)" fill-opacity=".55"/>`}s+=`<line x1="8" y1="${H-8-.0*(H-16)-(-.0)}" x2="${W-8}" y2="${H-8-.75*(H-16)}" stroke="var(--car)" stroke-width="2.5"/>`;m1.innerHTML=s}
+};
+const roMini=new ResizeObserver(drawMini);document.querySelectorAll(".mini").forEach(el=>roMini.observe(el));
+}
+</script>
+</body>
+</html>
